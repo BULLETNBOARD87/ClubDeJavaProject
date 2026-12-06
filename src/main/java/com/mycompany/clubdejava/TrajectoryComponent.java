@@ -27,7 +27,7 @@ public class TrajectoryComponent extends Component {
     private static final double MIN_ARROW_LENGTH = 30;
     private static final double MAX_ARROW_LENGTH = 250;
     
-    private static final double ARROW_GAP = 8;
+    private static final double ARROW_GAP = 0;
     private static final double HEAD_SIZE = 8;
 
     private final Group root = new Group();
@@ -41,17 +41,17 @@ public class TrajectoryComponent extends Component {
 
     public TrajectoryComponent() {
         dragLine.setStroke(Color.web("#ff2a2a"));
-        dragLine.setStrokeWidth(5);
+        dragLine.setStrokeWidth(3);
         dragLine.setStrokeLineCap(StrokeLineCap.ROUND);
 
         Color yellow = Color.web("#ffe600");
 
         launchLine.setStroke(yellow);
-        launchLine.setStrokeWidth(7);
+        launchLine.setStrokeWidth(5);
         launchLine.setStrokeLineCap(StrokeLineCap.ROUND);
 
         arrowHead.setStroke(yellow);
-        arrowHead.setStrokeWidth(7);
+        arrowHead.setStrokeWidth(5);
         arrowHead.setStrokeLineCap(StrokeLineCap.ROUND);
         arrowHead.setStrokeLineJoin(StrokeLineJoin.ROUND);
         arrowHead.setFill(null);
