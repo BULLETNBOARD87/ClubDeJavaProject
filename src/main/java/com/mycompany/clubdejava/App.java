@@ -137,15 +137,32 @@ public class App extends GameApplication {
     }
     
     private void nextPlayer() {
-        currentPlayer = (currentPlayer + 1) % balls.size();
-        
-        if (currentPlayer == 0) {
-            properties.nextTurn();
+
+        if (allBallsSunk()) {
+            return;
         }
-        
+
+        // NEEDED TO SKIP PLAYERS WHEN THEY DONE IF NOT WONT BE ABLE TO SHOOT
+        do {
+            currentPlayer = (currentPlayer + 1) % balls.size();
+
+            if (currentPlayer == 0) {
+                properties.nextTurn();
+            }
+        } while (balls.get(currentPlayer).isSunk());
+
         ballComponent = balls.get(currentPlayer);
-        
+
         showCurrentBallOnTop();
+    }
+
+    private static boolean allBallsSunk() {
+        for (BallComponent ball : balls) {
+            if (!ball.isSunk()) {
+                return false;
+            }
+        }
+        return true;
     }
     
     @Override
