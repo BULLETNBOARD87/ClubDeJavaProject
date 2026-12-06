@@ -39,5 +39,29 @@ public class TrajectoryComponent extends Component {
     private BallComponent ball;
     private boolean aiming = false;
 
+    public TrajectoryComponent() {
+        // red drag line
+        dragLine.setStroke(Color.web("#ff2a2a"));
+        dragLine.setStrokeWidth(5);
+        dragLine.setStrokeLineCap(StrokeLineCap.ROUND);
+
+        Color yellow = Color.web("#ffe600");
+
+        launchLine.setStroke(yellow);
+        launchLine.setStrokeWidth(7);
+        launchLine.setStrokeLineCap(StrokeLineCap.ROUND);
+
+        arrowHead.setStroke(yellow);
+        arrowHead.setStrokeWidth(7);
+        arrowHead.setStrokeLineCap(StrokeLineCap.ROUND);
+        arrowHead.setStrokeLineJoin(StrokeLineJoin.ROUND);
+        arrowHead.setFill(null);
+
+        launchGuide.getChildren().addAll(launchLine, arrowHead);
+        root.getChildren().addAll(dragLine, launchGuide);
+
+        root.setMouseTransparent(true);
+        root.setVisible(false);
+    }
     
 }
