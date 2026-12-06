@@ -115,7 +115,9 @@ public class TrajectoryComponent extends Component {
         }
     }
     
-    
+    /**
+     * Redraws the aim guide to fit the user's current drag.
+     */
     private void redraw() {
         Point2D center = ball.getCenter();
         Point2D mouse = FXGL.getInput().getMousePositionWorld();
