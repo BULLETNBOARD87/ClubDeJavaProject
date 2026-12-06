@@ -64,4 +64,54 @@ public class TrajectoryComponent extends Component {
         root.setVisible(false);
     }
     
+    @Override
+    public void onAdded() {
+        entity.getViewComponent().addChild(root);
+    }
+    
+    private void redraw() {
+        Point2D center = ball.getCenter();
+        Point2D mouse = FXGL.getInput().getMousePositionWorld();
+        Point2D drag = mouse.subtract(center);
+        double dragLength = drag.magnitude();
+
+        boolean outsideBall = dragLength > GolfFactory.BALL_RADIUS;
+        dragLine.setVisible(outsideBall);
+        if (outsideBall) {
+            Point2D edge = center.add(drag.normalize().multiply(GolfFactory.BALL_RADIUS));
+            dragLine.setStartX(edge.getX());
+            dragLine.setStartY(edge.getY());
+            dragLine.setEndX(mouse.getX());
+            dragLine.setEndY(mouse.getY());
+        }
+
+        boolean pulledBack = dragLength >= MIN_DRAG;
+        launchGuide.setVisible(pulledBack);
+        if (!pulledBack) {
+            return;
+        }
+
+        Point2D direction = drag.normalize().multiply(-1);
+        double strength = Math.min(dragLength / MAX_DRAG, 1.0);
+        double length = MIN_ARROW_LENGTH + strength * (MAX_ARROW_LENGTH - MIN_ARROW_LENGTH);
+
+        Point2D start = center.add(direction.multiply(GolfFactory.BALL_RADIUS + ARROW_GAP));
+        Point2D tip = start.add(direction.multiply(length));
+
+        launchLine.setStartX(start.getX());
+        launchLine.setStartY(start.getY());
+        launchLine.setEndX(tip.getX());
+        launchLine.setEndY(tip.getY());
+
+        Point2D back = tip.subtract(direction.multiply(HEAD_SIZE));
+        Point2D normal = new Point2D(-direction.getY(), direction.getX());
+        Point2D left = back.add(normal.multiply(HEAD_SIZE));
+        Point2D right = back.subtract(normal.multiply(HEAD_SIZE));
+
+        arrowHead.getPoints().setAll(
+                left.getX(), left.getY(),
+                tip.getX(), tip.getY(),
+                right.getX(), right.getY());
+    }
+    
 }
