@@ -40,7 +40,6 @@ public class TrajectoryComponent extends Component {
     private boolean aiming = false;
 
     public TrajectoryComponent() {
-        // red drag line
         dragLine.setStroke(Color.web("#ff2a2a"));
         dragLine.setStrokeWidth(5);
         dragLine.setStrokeLineCap(StrokeLineCap.ROUND);
@@ -68,6 +67,55 @@ public class TrajectoryComponent extends Component {
     public void onAdded() {
         entity.getViewComponent().addChild(root);
     }
+    
+    /**
+     * Sets which ball the guide follows.
+     * @param ball the ball to guide the aim for.
+     */
+    public void setBall(BallComponent ball) {
+        this.ball = ball;
+        if (aiming) {
+            // the turn changed in the middle of a drag, so cancel it
+            stopAiming();
+        }
+    }
+    
+    /**
+     * Shows the aim guide for the current ball.
+     */
+    public void startAiming() {
+        if (ball == null) {
+            return;
+        }
+        aiming = true;
+        redraw();
+        root.setVisible(true);
+    }
+    
+    /**
+     * Same as the other startAiming(), but switches the ball to follow.
+     * @param ball the new ball to follow.
+     */
+    public void startAiming(BallComponent ball) {
+        setBall(ball);
+        startAiming();
+    }
+    
+    /**
+     * Hides the aim guide.
+     */
+    public void stopAiming() {
+        aiming = false;
+        root.setVisible(false);
+    }
+    
+    @Override
+    public void onUpdate(double tpf) {
+        if (aiming && ball != null) {
+            redraw();
+        }
+    }
+    
     
     private void redraw() {
         Point2D center = ball.getCenter();
