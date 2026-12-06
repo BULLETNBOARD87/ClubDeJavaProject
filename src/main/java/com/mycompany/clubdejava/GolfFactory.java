@@ -156,4 +156,13 @@ public class GolfFactory implements EntityFactory {
 
         return entity;
     }
+    
+    @Spawns("trajectory")
+    public Entity newTrajectory(SpawnData data) {
+        return entityBuilder(data)
+                .zIndex(10)
+                .with(new TrajectoryComponent())
+                .build();
+    }
+    
 }
