@@ -262,9 +262,9 @@ public class App extends GameApplication {
     
     private static void showCurrentBallOnTop() {
         for (BallComponent ball : balls) {
-            ball.getEntity().setZIndex(0);
+            boolean isCurrent = (ball == ballComponent);
+            ball.getEntity().getViewComponent().setVisible(isCurrent && !ball.isSunk());
         }
-        ballComponent.getEntity().setZIndex(1);
     }
     
     
