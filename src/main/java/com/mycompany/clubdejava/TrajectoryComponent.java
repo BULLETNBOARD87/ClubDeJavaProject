@@ -75,7 +75,6 @@ public class TrajectoryComponent extends Component {
     public void setBall(BallComponent ball) {
         this.ball = ball;
         if (aiming) {
-            // the turn changed in the middle of a drag, so cancel it
             stopAiming();
         }
     }
