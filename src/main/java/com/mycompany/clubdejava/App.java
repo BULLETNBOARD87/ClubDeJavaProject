@@ -47,10 +47,12 @@ public class App extends GameApplication {
     private boolean dragging = false;
     private boolean shotInProgress = false;
     
-    private final GolfGameProperties properties = new GolfGameProperties();
+    private static final GolfGameProperties properties = new GolfGameProperties();
 
     private static Parent titleScreen;
     
+    private static Parent hudNode;
+    private static UiHandler hud;
     private static TrajectoryComponent trajectory;
     
     
@@ -97,7 +99,7 @@ public class App extends GameApplication {
     @Override
     protected void initInput() {
         getInput().addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
-            // NO BALL YET WHILE TITLE SCREEN IS SHOWN IF NOT IT INSTANTLY CRASHES WHEN U CLICK SOMEWHERE
+            // NO BALL YET WHILE TITLE SCREEN IS SHOWN IF NOT IT INSTANTLY CRASHES WHEN YOU CLICK SOMEWHERE
             if (ballComponent == null) {
                 return;
             }
@@ -129,6 +131,9 @@ public class App extends GameApplication {
             properties.recordLaunch();
 
             properties.addStroke(currentPlayer);
+            
+            updateHud();
+            
 
             shotInProgress = true;
         });
@@ -146,15 +151,34 @@ public class App extends GameApplication {
     }
     
     private void nextPlayer() {
-        currentPlayer = (currentPlayer + 1) % balls.size();
-        
-        if (currentPlayer == 0) {
-            properties.nextTurn();
+
+        if (allBallsSunk()) {
+            return;
         }
-        
+
+        // NEEDED TO SKIP PLAYERS WHEN THEY DONE IF NOT WONT BE ABLE TO SHOOT
+        do {
+            currentPlayer = (currentPlayer + 1) % balls.size();
+
+            if (currentPlayer == 0) {
+                properties.nextTurn();
+            }
+        } while (balls.get(currentPlayer).isSunk());
+
         ballComponent = balls.get(currentPlayer);
-        
+
         showCurrentBallOnTop();
+        
+        updateHud();
+    }
+
+    private static boolean allBallsSunk() {
+        for (BallComponent ball : balls) {
+            if (!ball.isSunk()) {
+                return false;
+            }
+        }
+        return true;
     }
     
     @Override
@@ -170,9 +194,35 @@ public class App extends GameApplication {
     }
     
   
-        public static void startGame() {
+    public static void startGame() {
+        
         getGameScene().removeUINode(titleScreen);
+        properties.reset();
+        properties.startCourse(GameSetup.getDifficulty().getPar());
         buildCourse();
+        showHud();
+    }
+    
+    /**
+     * Loads the HUD and puts it on top of the course
+     */
+    private static void showHud() {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("hud.fxml"));
+            hudNode = loader.load();
+            hudNode.getStylesheets().add(App.class.getResource("style.css").toString());
+            hud = loader.getController();
+        } catch (IOException e) {
+            throw new RuntimeException("Could not load hud.fxml", e);
+        }
+
+        hud.showMap(GameSetup.getDifficulty(), properties.getPar());
+        updateHud();
+        getGameScene().addUINode(hudNode);
+    }
+
+    private static void updateHud() {
+        hud.showTurn(currentPlayer, GolfFactory.PLAYER_COLORS[currentPlayer], properties.getTurn(), properties.getStrokes(currentPlayer));
     }
 
     /**

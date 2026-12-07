@@ -105,3 +105,29 @@
     -fx-font-style: italic;
     -fx-text-fill: white;
 }
+
+.hud-pill {
+    -fx-font-family: "Arial";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-color: #1b5e20;
+    -fx-background-radius: 15;
+    -fx-border-color: white;
+    -fx-border-radius: 15;
+    -fx-border-width: 2;
+    -fx-padding: 2 14 2 14;
+    -fx-graphic-text-gap: 8;
+}
+
+.easy-pill {
+    -fx-background-color: #4caf50;
+}
+
+.medium-pill {
+    -fx-background-color: #f9a825;
+}
+
+.hard-pill {
+    -fx-background-color: #c62828;
+}

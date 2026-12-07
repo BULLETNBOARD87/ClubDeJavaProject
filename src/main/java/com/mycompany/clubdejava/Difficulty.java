@@ -23,6 +23,10 @@ public enum Difficulty {
         this.par = par;
 
     }
+    
+    public int getPar() {
+        return par;
+    }
 
     public String getDisplayName() {
         return displayName;
