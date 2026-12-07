@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.shape.Circle?>
+
+<HBox alignment="CENTER_LEFT" mouseTransparent="true" prefHeight="40.0" prefWidth="1100.0" spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.clubdejava.UiHandler">
+   <padding>
+      <Insets left="60.0" right="60.0" />
+   </padding>
+   <children>
+      <Label fx:id="mapLabel" styleClass="hud-pill" text="EASY" />
+      <Label fx:id="playerLabel" styleClass="hud-pill" text="Player 1">
+         <graphic>
+            <Circle fx:id="playerDot" radius="8.0" stroke="BLACK" strokeWidth="2.0" />
+         </graphic>
+      </Label>
+      <Region HBox.hgrow="ALWAYS" />
+      <Label fx:id="turnLabel" styleClass="hud-pill" text="Turn 1" />
+      <Label fx:id="parLabel" styleClass="hud-pill" text="Par 5" />
+      <Region HBox.hgrow="ALWAYS" />
+      <Label fx:id="strokesLabel" styleClass="hud-pill" text="Strokes  0" />
+   </children>
+</HBox>
