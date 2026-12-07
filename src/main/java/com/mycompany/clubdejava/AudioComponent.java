@@ -1,13 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.clubdejava;
+
+import com.almasb.fxgl.dsl.FXGL;
+import com.almasb.fxgl.entity.component.Component;
+
+
 
 /**
  *
  * @author super
  */
-public class AudioComponent {
+public class AudioComponent extends Component {
+    
+    private static final String LAUNCH_SOUND = "launch.wav";
+    private static final String GOAL_SOUND = "goal.wav";
+
+    private BallComponent ball;
+
+    private boolean wasStopped = true;
+    private boolean wasSunk = false;
+    
+    
     
 }
