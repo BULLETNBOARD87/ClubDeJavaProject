@@ -47,7 +47,7 @@ public class App extends GameApplication {
     private boolean dragging = false;
     private boolean shotInProgress = false;
     
-    private final GolfGameProperties properties = new GolfGameProperties();
+    private static final GolfGameProperties properties = new GolfGameProperties();
 
     private static Parent titleScreen;
 
@@ -93,7 +93,7 @@ public class App extends GameApplication {
     @Override
     protected void initInput() {
         getInput().addEventHandler(MouseEvent.MOUSE_PRESSED, e -> {
-            // NO BALL YET WHILE TITLE SCREEN IS SHOWN IF NOT IT INSTANTLY CRASHES WHEN U CLICK SOMEWHERE
+            // NO BALL YET WHILE TITLE SCREEN IS SHOWN IF NOT IT INSTANTLY CRASHES WHEN YOU CLICK SOMEWHERE
             if (ballComponent == null) {
                 return;
             }
@@ -180,6 +180,8 @@ public class App extends GameApplication {
   
         public static void startGame() {
         getGameScene().removeUINode(titleScreen);
+        properties.reset();
+        properties.startCourse(GameSetup.getDifficulty().getPar());
         buildCourse();
     }
 
