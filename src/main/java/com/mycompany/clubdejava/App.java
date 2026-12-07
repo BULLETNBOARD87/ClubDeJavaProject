@@ -15,6 +15,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import java.io.IOException;
 
+import com.almasb.fxgl.dsl.FXGL;
+import javafx.event.ActionEvent;
 import static com.almasb.fxgl.dsl.FXGL.getGameScene;
 import static com.almasb.fxgl.dsl.FXGL.getGameWorld;
 import static com.almasb.fxgl.dsl.FXGL.spawn;
@@ -163,6 +165,7 @@ public class App extends GameApplication {
             
             titleScreen = FXMLLoader.load(getClass().getResource("title.fxml"));
             titleScreen.getStylesheets().add(getClass().getResource("style.css").toString());
+            titleScreen.addEventFilter(ActionEvent.ACTION, e -> FXGL.play("click.wav"));
             getGameScene().addUINode(titleScreen);
         } catch (IOException e) {
             throw new RuntimeException("Could not load title.fxml", e);
@@ -173,6 +176,7 @@ public class App extends GameApplication {
         public static void startGame() {
         getGameScene().removeUINode(titleScreen);
         buildCourse();
+        FXGL.loopBGM("spinning.mp3");
     }
 
     /**
