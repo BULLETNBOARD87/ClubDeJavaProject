@@ -18,7 +18,7 @@
                <children>
                   <VBox alignment="CENTER" spacing="4.0">
                      <children>
-                        <ToggleButton id="easy-button" fx:id="easyButton" onAction="#onEasy" prefHeight="55.0" prefWidth="170.0" selected="true" styleClass="difficulty-button" text="Easy">
+                        <ToggleButton id="easy-button" fx:id="easyButton" onAction="#onEasy" prefHeight="55.0" prefWidth="170.0" styleClass="difficulty-button" text="Easy">
                            <toggleGroup>
                               <ToggleGroup fx:id="difficultyGroup" />
                            </toggleGroup>

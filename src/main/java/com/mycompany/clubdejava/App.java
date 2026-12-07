@@ -53,6 +53,9 @@ public class App extends GameApplication {
     
     private static Parent hudNode;
     private static UiHandler hud;
+    private static TrajectoryComponent trajectory;
+    
+    
 
     public static void main(String[] args) {
         launch(args);
@@ -112,20 +115,26 @@ public class App extends GameApplication {
             
             Point2D mouse = getInput().getMousePositionWorld();
             dragging = ballComponent.getCenter().distance(mouse) <= RADIUS;
+
+            if (dragging) {
+                trajectory.startAiming(ballComponent);
+            }
         });
 
         getInput().addEventHandler(MouseEvent.MOUSE_RELEASED, e -> {
             if (!dragging) return;
             dragging = false;
+            trajectory.stopAiming();  
 
             Point2D drag = getInput().getMousePositionWorld().subtract(ballComponent.getCenter());
             ballComponent.launch(drag.multiply(-POWER));
             properties.recordLaunch();
-            
+
             properties.addStroke(currentPlayer);
             
             updateHud();
             
+
             shotInProgress = true;
         });
     }
@@ -308,6 +317,8 @@ public class App extends GameApplication {
     ballComponent = balls.get(0);
     
     showCurrentBallOnTop();
+    trajectory = spawn("trajectory").getComponent(TrajectoryComponent.class);
+    
     }
     
     private static void showCurrentBallOnTop() {
