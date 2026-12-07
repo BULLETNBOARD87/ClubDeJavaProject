@@ -148,6 +148,7 @@ public class GolfFactory implements EntityFactory {
                 .bbox(new HitBox(BoundingShape.circle(BALL_RADIUS)))
                 .with(physics)
                 .with(new BallComponent(BALL_RADIUS))
+                .with(new AudioComponent())
                 .collidable()
                 .build();
 
@@ -156,4 +157,13 @@ public class GolfFactory implements EntityFactory {
 
         return entity;
     }
+    
+    @Spawns("trajectory")
+    public Entity newTrajectory(SpawnData data) {
+        return entityBuilder(data)
+                .zIndex(10)
+                .with(new TrajectoryComponent())
+                .build();
+    }
+    
 }
