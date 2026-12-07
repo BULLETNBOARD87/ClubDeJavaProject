@@ -19,6 +19,31 @@ public class AudioComponent extends Component {
     private boolean wasStopped = true;
     private boolean wasSunk = false;
     
-    
+    @Override
+    public void onUpdate(double tpf) {
+        if (ball == null) {
+            ball = entity.getComponent(BallComponent.class);
+        }
+
+        boolean stopped = ball.isStopped();
+        boolean sunk = ball.isSunk();
+
+        if (sunk && !wasSunk) {
+            playGoal();
+        } else if (wasStopped && !stopped && !sunk) {
+            playLaunch();
+        }
+
+        wasStopped = stopped;
+        wasSunk = sunk;
+    }
+
+    public void playLaunch() {
+        FXGL.play(LAUNCH_SOUND);
+    }
+
+    public void playGoal() {
+        FXGL.play(GOAL_SOUND);
+    }
     
 }
