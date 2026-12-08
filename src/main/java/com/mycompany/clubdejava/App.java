@@ -55,6 +55,7 @@ public class App extends GameApplication {
     
     private static Parent hudNode;
     private static UiHandler hud;
+    private static Parent resultsScreen;
     private static TrajectoryComponent trajectory;
     
     
@@ -155,6 +156,7 @@ public class App extends GameApplication {
     private void nextPlayer() {
 
         if (allBallsSunk()) {
+            showResults();
             return;
         }
 
@@ -185,10 +187,13 @@ public class App extends GameApplication {
     
     @Override
     protected void initUI() {
+        showTitleScreen();
+    }
+
+    private static void showTitleScreen() {
         try {
-            
-            titleScreen = FXMLLoader.load(getClass().getResource("title.fxml"));
-            titleScreen.getStylesheets().add(getClass().getResource("style.css").toString());
+            titleScreen = FXMLLoader.load(App.class.getResource("title.fxml"));
+            titleScreen.getStylesheets().add(App.class.getResource("style.css").toString());
             titleScreen.addEventFilter(ActionEvent.ACTION, e -> FXGL.play("click.wav"));
             getGameScene().addUINode(titleScreen);
         } catch (IOException e) {
@@ -227,6 +232,43 @@ public class App extends GameApplication {
 
     private static void updateHud() {
         hud.showTurn(currentPlayer, GolfFactory.PLAYER_COLORS[currentPlayer], properties.getTurn(), properties.getStrokes(currentPlayer));
+    }
+    
+    /**
+     * Hides the HUD and shows the leaderboard
+     */
+    private static void showResults() {
+        
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("results.fxml"));
+            resultsScreen = loader.load();
+            resultsScreen.getStylesheets().add(App.class.getResource("style.css").toString());
+            ResultsController results = loader.getController();
+            results.showResults(properties, balls.size());
+        } catch (IOException e) {
+            throw new RuntimeException("Could not load results.fxml", e);
+        }
+
+        getGameScene().removeUINode(hudNode);
+        getGameScene().addUINode(resultsScreen);
+    }
+    
+    /**
+     * Clears the course and goes back to the title screen for a new game
+     */
+    public static void returnToTitle() {
+        getGameScene().removeUINode(resultsScreen);
+
+        for (Entity entity : getGameWorld().getEntitiesCopy()) {
+            entity.removeFromWorld();
+        }
+
+        balls.clear();
+        ballComponent = null;
+        currentPlayer = 0;
+        GameSetup.reset();
+
+        showTitleScreen();
     }
 
     /**

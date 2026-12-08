@@ -74,8 +74,8 @@ public class GolfGameProperties {
         }
     }
     
-    public String getScoreName() {
-        int strokes = launches.get();
+    public String getScoreName(int strokes) {
+        
         if (strokes == 1) return "Hole in one";
 
         int diff = strokes - par.get();
