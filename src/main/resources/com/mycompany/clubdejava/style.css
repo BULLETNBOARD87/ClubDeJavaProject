@@ -131,3 +131,42 @@
 .hard-pill {
     -fx-background-color: #c62828;
 }
+
+.result-row {
+    -fx-background-color: #1b5e20;
+    -fx-background-radius: 12;
+    -fx-border-color: white;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-padding: 16 26 16 26;
+}
+
+.result-place {
+    -fx-font-family: "Arial";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffc107;
+    -fx-min-width: 60;
+}
+
+.result-name {
+    -fx-font-family: "Arial";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-min-width: 140;
+}
+
+.result-text {
+    -fx-font-family: "Arial";
+    -fx-font-size: 20px;
+    -fx-text-fill: white;
+    -fx-min-width: 130;
+}
+
+.result-score {
+    -fx-font-family: "Arial";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
