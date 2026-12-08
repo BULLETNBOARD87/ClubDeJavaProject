@@ -243,6 +243,7 @@ public class App extends GameApplication {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("results.fxml"));
             resultsScreen = loader.load();
             resultsScreen.getStylesheets().add(App.class.getResource("style.css").toString());
+            resultsScreen.addEventFilter(ActionEvent.ACTION, e -> FXGL.play("click.wav"));
             ResultsController results = loader.getController();
             results.showResults(properties, balls.size());
         } catch (IOException e) {
