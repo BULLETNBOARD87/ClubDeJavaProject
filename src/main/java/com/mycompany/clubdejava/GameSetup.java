@@ -38,6 +38,13 @@ public final class GameSetup {
         playerCount = value;
     }
 
+    /**
+     * Resets all the choices so the title screen starts fresh
+     */
+    public static void reset() {
+        difficulty = null;
+        playerCount = 0;
+    }
     
     public static boolean isReady() {
         return difficulty != null && playerCount >= MIN_PLAYERS;

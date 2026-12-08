@@ -84,4 +84,9 @@ public class ResultsController {
         
         return row;
     }
+    
+    @FXML
+    private void onReturnHome() {
+        App.returnToTitle();
+    }
 }

@@ -12,7 +12,7 @@
             <Label styleClass="game-title" text="Results" />
             <Label fx:id="courseLabel" styleClass="section-title" text="Easy  -  Par 5" />
             <VBox fx:id="leaderboard" alignment="CENTER" spacing="14.0" />
-            <Button prefHeight="60.0" prefWidth="260.0" styleClass="start-button" text="RETURN TO HOME" />
+            <Button onAction="#onReturnHome" prefHeight="60.0" prefWidth="260.0" styleClass="start-button" text="RETURN TO HOME" />
          </children>
       </VBox>
    </children>

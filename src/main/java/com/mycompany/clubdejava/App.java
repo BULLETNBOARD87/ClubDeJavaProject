@@ -185,10 +185,13 @@ public class App extends GameApplication {
     
     @Override
     protected void initUI() {
+        showTitleScreen();
+    }
+
+    private static void showTitleScreen() {
         try {
-            
-            titleScreen = FXMLLoader.load(getClass().getResource("title.fxml"));
-            titleScreen.getStylesheets().add(getClass().getResource("style.css").toString());
+            titleScreen = FXMLLoader.load(App.class.getResource("title.fxml"));
+            titleScreen.getStylesheets().add(App.class.getResource("style.css").toString());
             getGameScene().addUINode(titleScreen);
         } catch (IOException e) {
             throw new RuntimeException("Could not load title.fxml", e);
@@ -244,6 +247,24 @@ public class App extends GameApplication {
 
         getGameScene().removeUINode(hudNode);
         getGameScene().addUINode(resultsScreen);
+    }
+    
+    /**
+     * Clears the course and goes back to the title screen for a new game
+     */
+    public static void returnToTitle() {
+        getGameScene().removeUINode(resultsScreen);
+
+        for (Entity entity : getGameWorld().getEntitiesCopy()) {
+            entity.removeFromWorld();
+        }
+
+        balls.clear();
+        ballComponent = null;
+        currentPlayer = 0;
+        GameSetup.reset();
+
+        showTitleScreen();
     }
 
     /**
