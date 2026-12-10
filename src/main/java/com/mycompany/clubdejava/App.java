@@ -70,6 +70,9 @@ public class App extends GameApplication {
         settings.setHeight(HEIGHT);
         settings.setTitle("Club De Java");
         settings.setIntroEnabled(false);
+
+        settings.setManualResizeEnabled(true);   // lets you resize and maximize the window
+        settings.setPreserveResizeRatio(true);   // keeps the 1100x700 shape so no stretching
     }
     
         @Override
